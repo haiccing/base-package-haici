@@ -1,10 +1,11 @@
 # feedback
 
-Feedback given on a command: the feedback flag on it, recorded, read back.
+Feedback given on a command: the feedback flag on it, or haici/feedback asked directly; read back with haici/read.
 
 The command is not run: the mrepo it would run in records the text and
-the command in its request's record, and answers with the request's id
-and the command that reads it back.
+the command, as written, in its request log, and answers with the
+request's id and the command that reads it back. `haici/read` there
+lists every feedback recorded, newest first.
 
 ## Steps
 

@@ -1,11 +1,12 @@
-# scene: the host in service
-. boot/deploy host haiccing/base-component-haicc
-# step: any command, the flag last, the text after it: recorded, not run
-host crud/read swarms --flags feedback the list is empty, a swarm was expected
-# expect: "feedback":"recorded","on":"crud/read swarms"
+# step: any command, the flag last, the text after it: recorded where it would run, not run
+. boot/deploy rt haiccing/base-package-runtime --flags feedback the deploy should say how long it took
+# expect: Feedback on boot/deploy rt haiccing/base-package-runtime recorded: request
+# expect: To read it back: haici/read .
 # step: the same, asked directly: the text, then the command's <protocol>/<action> and arguments after the URI
-host haici/feedback swarms "the list is empty" crud/read
-# expect: "feedback":"recorded","on":"crud/read swarms"
-# step: all the feedback recorded there, read back in the request layer
-host crud/read "done/*[value/value/protocol='haici']" --flags layer=request
-# expect: the list is empty, a swarm was expected
+. haici/feedback rt "the deploy should say where it put it" boot/deploy haiccing/base-package-runtime
+# expect: Feedback on boot/deploy rt haiccing/base-package-runtime recorded: request
+# step: all the feedback recorded here, read back, newest first
+. haici/read .
+# expect: 2 feedback recorded here, newest first:
+# expect: boot/deploy rt haiccing/base-package-runtime: the deploy should say where it put it
+# expect: boot/deploy rt haiccing/base-package-runtime: the deploy should say how long it took
